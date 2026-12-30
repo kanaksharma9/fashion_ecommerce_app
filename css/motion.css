@@ -1,0 +1,45 @@
+/* Two-half 3D turn for the hanging rail:
+ * Opening: side 0 -> 90deg in first half (0ms–450ms), front -90deg -> 0deg in second half (450ms–900ms).
+ * Closing: front 0 -> -90deg in first half, side 90deg -> 0deg in second half.
+ */
+.rail-face-side {
+  transform: rotateY(0deg);
+  transition: transform 0.45s var(--ease-rail) 0.45s;
+}
+
+.rail-face-front {
+  transform: rotateY(-90deg);
+  transition: transform 0.45s var(--ease-rail) 0s;
+}
+
+.rail-item:hover .rail-face-side,
+.rail-item:focus-visible .rail-face-side,
+.rail-item.is-active .rail-face-side {
+  transform: rotateY(90deg);
+  transition: transform 0.45s var(--ease-rail) 0s;
+}
+
+.rail-item:hover .rail-face-front,
+.rail-item:focus-visible .rail-face-front,
+.rail-item.is-active .rail-face-front {
+  transform: rotateY(0deg);
+  transition: transform 0.45s var(--ease-rail) 0.45s;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .flyer {
+    display: none !important;
+  }
+}
